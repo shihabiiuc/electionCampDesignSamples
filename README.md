@@ -1,46 +1,28 @@
-# Astro Starter Kit: Basics
+# Election Campaign Websites — Live Design Samples
 
-```sh
-npm create astro@latest -- --template basics
-```
+Fast, professional websites built specifically for election campaigns —
+donation-ready, mobile-friendly, and live within days.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Browse Samples
 
-## 🚀 Project Structure
+Each link below is a full, live preview — not just a screenshot.
 
-Inside of your Astro project, you'll see the following folders and files:
+- 🔗 Sample 1
+- 🔗 Sample 2
+- 🔗 Sample 3
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+_(More designs added regularly.)_
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## What You Get
 
-## 🧞 Commands
+- Custom design tailored to your campaign colors & message
+- Mobile-responsive, fast-loading pages
+- Volunteer sign-up & donation sections
+- Quick turnaround
 
-All commands are run from the root of the project, from a terminal:
+## Let's Build Your Campaign Site
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+📧 **shihabdinajpur@gmail.com**
+🔗 **[Order on Fiverr](https://www.fiverr.com/s/XLGom0k)**
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+_Reach out with your candidate name, colors, and launch date — I'll get back to you within a few hours._

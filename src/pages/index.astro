@@ -1,11 +1,119 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Auto-detects every image dropped into src/assets/samples/.
+// Add a new file there (e.g. design-4.webp) and it appears here automatically —
+// no code changes needed.
+const imageFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/samples/*.{webp,jpg,jpeg,png}",
+  { eager: true },
+);
+
+const samples = Object.entries(imageFiles)
+  .map(([path, mod]) => ({ path, image: mod.default }))
+  .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }))
+  .map((entry, index) => ({ id: index + 1, image: entry.image }));
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Website Design Samples">
+  <main class="page">
+    <header class="intro">
+      <h1>Website Design Samples</h1>
+      <p>Click a sample below to view it as a full-page live preview.</p>
+    </header>
+
+    <div class="grid">
+      {
+        samples.map((sample) => (
+          <a href={`/sample-${sample.id}`} class="card">
+            <div class="thumb">
+              <Image
+                src={sample.image}
+                alt={`Website design sample ${sample.id}`}
+                width={640}
+                height={420}
+              />
+            </div>
+            <span class="label">Sample {sample.id}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      samples.length === 0 && (
+        <p class="empty">
+          No samples found yet. Add .webp images to src/assets/samples/.
+        </p>
+      )
+    }
+  </main>
 </Layout>
+
+<style>
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    margin: 0 0 8px;
+  }
+
+  .intro p {
+    color: var(--muted);
+    margin: 0 0 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0b0d11;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+
+  .label {
+    display: block;
+    padding: 14px 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .empty {
+    color: var(--muted);
+  }
+</style>
